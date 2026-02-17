@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест: Действия с десетични дроби</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --primary: #3b5bdb;
+    --primary-light: #4c6ef5;
+    --accent: #f59f00;
+    --green: #2f9e44;
+    --red: #e03131;
+    --text: #1a1a2e;
+    --muted: #6c757d;
+    --border: #dee2e6;
+    --shadow: 0 4px 24px rgba(59,91,219,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    padding: 24px 16px 48px;
+    color: var(--text);
+    background-image: radial-gradient(circle at 15% 20%, #c5cff7 0%, transparent 40%),
+                      radial-gradient(circle at 85% 75%, #fde8b0 0%, transparent 40%);
+  }
+
+  h1 {
+    font-family: 'Fredoka One', cursive;
+    text-align: center;
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 1rem;
+    margin-bottom: 30px;
+    font-weight: 600;
+  }
+
+  .name-section {
+    max-width: 560px;
+    margin: 0 auto 30px;
+    background: var(--card);
+    border-radius: 18px;
+    padding: 24px 28px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e0e7ff;
+  }
+
+  .name-section label {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .name-section input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .name-section input:focus { border-color: var(--primary-light); }
+
+  .quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .question-card {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e0e7ff;
+    transition: transform 0.15s;
+  }
+
+  .question-card:hover { transform: translateY(-2px); }
+
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .q-text {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .q-hint {
+    font-size: 0.85rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 10px;
+    margin-left: 50px;
+  }
+
+  .answer-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: 50px;
+  }
+
+  .answer-row label {
+    font-weight: 700;
+    color: var(--muted);
+    font-size: 0.95rem;
+    white-space: nowrap;
+  }
+
+  .answer-row input {
+    flex: 1;
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Nunito', sans-serif;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    max-width: 220px;
+  }
+
+  .answer-row input:focus { border-color: var(--primary-light); }
+
+  .submit-btn {
+    display: block;
+    margin: 10px auto 0;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 16px 52px;
+    font-size: 1.15rem;
+    font-family: 'Fredoka One', cursive;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(59,91,219,0.25);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(59,91,219,0.30);
+  }
+
+  .submit-btn:active { transform: translateY(0); }
+
+  /* Results */
+  #results {
+    display: none;
+    max-width: 700px;
+    margin: 30px auto 0;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 32px 36px;
+    box-shadow: var(--shadow);
+    border: 2px solid #e0e7ff;
+    animation: fadeIn 0.5s ease;
+  }
+
+  @keyframes fadeIn { from { opacity:0; transform: translateY(20px); } to { opacity:1; transform: none; } }
+
+  #results h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.9rem;
+    color: var(--primary);
+    margin-bottom: 6px;
+  }
+
+  .score-banner {
+    background: linear-gradient(135deg, #e7eeff, #fff8e1);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin: 18px 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .score-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--primary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .score-circle .big { font-family: 'Fredoka One', cursive; font-size: 1.9rem; line-height:1; }
+  .score-circle .small { font-size: 0.75rem; font-weight: 700; opacity: 0.85; }
+
+  .score-info { font-size: 1.05rem; font-weight: 700; color: var(--text); line-height: 1.6; }
+  .score-info .grade { font-size: 1.3rem; margin-top: 4px; }
+
+  .results-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .result-item {
+    border-radius: 12px;
+    padding: 14px 18px;
+    border-left: 5px solid;
+    font-size: 0.97rem;
+  }
+
+  .result-item.correct { background: #ebfbee; border-color: var(--green); }
+  .result-item.wrong { background: #fff5f5; border-color: var(--red); }
+
+  .result-item .ri-q { font-weight: 800; margin-bottom: 4px; }
+  .result-item .ri-yours { font-weight: 600; }
+  .result-item .ri-correct { font-weight: 700; color: var(--green); }
+  .result-item .ri-wrong-label { color: var(--red); font-weight: 700; }
+  .result-item .ri-ok { color: var(--green); font-weight: 800; }
+
+  .error-msg {
+    color: var(--red);
+    font-weight: 700;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 1rem;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>📐 Действия с десетични дроби</h1>
+<p class="subtitle">Тест № 86 — Реши всички задачи и провери резултата си накрая!</p>
+
+<div class="name-section">
+  <label for="studentName">👤 Твоето име:</label>
+  <input type="text" id="studentName" placeholder="Напиши своето име тук...">
+</div>
+
+<div class="quiz-container" id="quizContainer">
+
+  <!-- Q1 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">1</div>
+      <div class="q-text">Закръгли числото <strong>7,346</strong> с точност до <strong>0,1</strong>.</div>
+    </div>
+    <div class="q-hint">Гледай цифрата на стотните (2-ро десетично място)</div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q1" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">2</div>
+      <div class="q-text">Закръгли числото <strong>5,682</strong> с точност до <strong>0,01</strong>.</div>
+    </div>
+    <div class="q-hint">Гледай цифрата на хилядните (3-то десетично място)</div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q2" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">3</div>
+      <div class="q-text">Пресметни: <strong>12,75 − 9,25 + 3,40</strong></div>
+    </div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q3" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">4</div>
+      <div class="q-text">Пресметни: <strong>8 − 3,7 − 0,05</strong></div>
+    </div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q4" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">5</div>
+      <div class="q-text">Пресметни: <strong>36 ÷ 4,5 × 3</strong></div>
+    </div>
+    <div class="q-hint">Действията са с еднакъв приоритет — изчисли отляво надясно</div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q5" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">6</div>
+      <div class="q-text">Пресметни: <strong>5,6 × 3 − 3,8 × 0,56</strong></div>
+    </div>
+    <div class="q-hint">Първо умножи, после извади</div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q6" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">7</div>
+      <div class="q-text">Намери стойността на израза: <strong>48,5 − 32,5 × (6,3 − 5,3)</strong></div>
+    </div>
+    <div class="q-hint">Първо скобите, после умножението, накрая изваждането</div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q7" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">8</div>
+      <div class="q-text">Намери стойността на израза: <strong>34,6 + (5,48 − 3,08) ÷ 4</strong></div>
+    </div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q8" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">9</div>
+      <div class="q-text">Намери <em>x</em>: &nbsp; <strong>x + 1,35 = 18,48 ÷ 12</strong></div>
+    </div>
+    <div class="q-hint">Първо пресметни дясната страна, после намери x</div>
+    <div class="answer-row">
+      <label>x =</label>
+      <input type="text" id="q9" placeholder="">
+    </div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="question-card">
+    <div class="q-header">
+      <div class="q-num">10</div>
+      <div class="q-text">Трима ученици са купили общо <strong>6,90 лв.</strong> за три сандвича и <strong>4,50 лв.</strong> за три сока. Колко лева е похарчил всеки от тях?</div>
+    </div>
+    <div class="q-hint">Намери сумата и я раздели на 3</div>
+    <div class="answer-row">
+      <label>Отговор:</label>
+      <input type="text" id="q10" placeholder="">
+    </div>
+  </div>
+
+</div>
+
+<p class="error-msg" id="errorMsg">⚠️ Моля, напиши своето име преди да предадеш теста!</p>
+<br>
+<button class="submit-btn" onclick="submitTest()">✅ Предай теста</button>
+
+<div id="results"></div>
+
+<script>
+// Correct answers (as numbers for flexible comparison)
+const answers = {
+  q1: 7.3,
+  q2: 5.68,
+  q3: 6.9,
+  q4: 4.25,
+  q5: 24,
+  q6: 14.672,
+  q7: 16,
+  q8: 35.2,
+  q9: 0.19,
+  q10: 3.8
+};
+
+const questions = {
+  q1: 'Закръгли 7,346 с точност до 0,1',
+  q2: 'Закръгли 5,682 с точност до 0,01',
+  q3: '12,75 − 9,25 + 3,40',
+  q4: '8 − 3,7 − 0,05',
+  q5: '36 ÷ 4,5 × 3',
+  q6: '5,6 × 3 − 3,8 × 0,56',
+  q7: '48,5 − 32,5 × (6,3 − 5,3)',
+  q8: '34,6 + (5,48 − 3,08) ÷ 4',
+  q9: 'x + 1,35 = 18,48 ÷ 12 → x = ?',
+  q10: 'Задача за закуска: (6,90 + 4,50) ÷ 3'
+};
+
+function parseAnswer(str) {
+  if (!str || str.trim() === '') return null;
+  // replace comma with dot for parsing
+  return parseFloat(str.trim().replace(',', '.'));
+}
+
+function formatNum(n) {
+  return String(n).replace('.', ',');
+}
+
+function submitTest() {
+  const name = document.getElementById('studentName').value.trim();
+  const errMsg = document.getElementById('errorMsg');
+  if (!name) {
+    errMsg.style.display = 'block';
+    document.getElementById('studentName').focus();
+    return;
+  }
+  errMsg.style.display = 'none';
+
+  let correct = 0;
+  const keys = Object.keys(answers);
+  let html = '<div class="results-list">';
+
+  keys.forEach((k, i) => {
+    const userRaw = document.getElementById(k).value;
+    const userVal = parseAnswer(userRaw);
+    const correctVal = answers[k];
+    const isCorrect = userVal !== null && Math.abs(userVal - correctVal) < 0.0001;
+    if (isCorrect) correct++;
+
+    html += `<div class="result-item ${isCorrect ? 'correct' : 'wrong'}">
+      <div class="ri-q">Задача ${i+1}: ${questions[k]}</div>
+      <div class="ri-yours">Твоят отговор: <strong>${userRaw.trim() || '—'}</strong></div>
+      ${isCorrect
+        ? `<div class="ri-ok">✔ Правилно!</div>`
+        : `<div class="ri-wrong-label">✘ Грешно — правилният отговор е: <span class="ri-correct">${formatNum(correctVal)}</span></div>`
+      }
+    </div>`;
+  });
+
+  html += '</div>';
+
+  const pct = Math.round((correct / keys.length) * 100);
+  let grade = '';
+  if (pct >= 90) grade = '🏆 Отличен (6)';
+  else if (pct >= 75) grade = '😊 Много добър (5)';
+  else if (pct >= 60) grade = '🙂 Добър (4)';
+  else if (pct >= 40) grade = '😐 Среден (3)';
+  else grade = '📚 Слаб (2) — Не се отказвай!';
+
+  const resultsDiv = document.getElementById('results');
+  resultsDiv.innerHTML = `
+    <h2>📋 Резултати за <em>${name}</em></h2>
+    <div class="score-banner">
+      <div class="score-circle">
+        <span class="big">${correct}/${keys.length}</span>
+        <span class="small">${pct}%</span>
+      </div>
+      <div class="score-info">
+        Отговори правилно на <strong>${correct} от ${keys.length}</strong> задачи.<br>
+        <span class="grade">${grade}</span>
+      </div>
+    </div>
+    ${html}
+  `;
+  resultsDiv.style.display = 'block';
+  resultsDiv.scrollIntoView({ behavior: 'smooth' });
+
+  // Disable all inputs and button
+  document.querySelectorAll('.answer-row input').forEach(i => i.disabled = true);
+  document.getElementById('studentName').disabled = true;
+  document.querySelector('.submit-btn').disabled = true;
+  document.querySelector('.submit-btn').style.opacity = '0.5';
+}
+</script>
+</body>
+</html>
